@@ -3,9 +3,8 @@ module Api
     module AdvisorEngine
       class AdvisorEngineController < ::Api::V2::BaseController
         include ::Api::Version2
-        include Foreman::Controller::SmartProxyAuth
 
-        add_smart_proxy_filters [:host_details]
+        allow_smart_proxy_access [:host_details]
 
         api :GET, "/advisor_engine/host_details", N_('Fetch Insights-related host details')
         param :host_uuids, Array, required: true, desc: N_('List of host UUIDs')

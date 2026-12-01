@@ -6,8 +6,15 @@ module ForemanRhCloud
       return if Foreman::Plugin.find(:foreman_rh_cloud)
 
       Foreman::Plugin.register :foreman_rh_cloud do
-        requires_foreman '>= 5.1'
+        requires_foreman '>= 5.1' # TODO: Bump me when required Foreman PR is merged!
         register_gettext
+
+        allow_smart_proxy_access 'katello/api/v2/organizations',
+          actions: [:index, :download_debug_certificate],
+          features: -> { ForemanRhCloud.on_prem_smart_proxy_features }
+        allow_smart_proxy_access 'katello/api/v2/repositories',
+          actions: :index,
+          features: -> { ForemanRhCloud.on_prem_smart_proxy_features }
 
         apipie_documented_controllers ["#{ForemanRhCloud::Engine.root}/app/controllers/api/v2/**/*.rb"]
 
